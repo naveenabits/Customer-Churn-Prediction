@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Customer Churn Dashboard</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#8c8c8b;
+}
+
+.container{
+width:600px;
+margin:auto;
+margin-top:40px;
+background:rgb(176, 15, 230);
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+h2{
+text-align:center;
+color:#333;
+}
+
+label{
+font-weight:bold;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#007BFF;
+color:white;
+border:none;
+font-size:16px;
+cursor:pointer;
+}
+
+.result{
+margin-top:25px;
+padding:20px;
+background:#f9f9f9;
+border-radius:8px;
+}
+
+.high{
+color:red;
+font-weight:bold;
+}
+
+.medium{
+color:orange;
+font-weight:bold;
+}
+
+.low{
+color:green;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Customer Churn Prediction System</h2>
+
+<form action="/predict" method="post">
+    <div style="text-align:center;background:#f5f5f5;padding:15px;border-radius:10px;margin-bottom:20px;">
+
+<p style="color:gray;">
+This system predicts whether a Digital TV subscriber is likely to discontinue the service.
+</p>
+</div>
+
+<label>Tenure (Months)</label>
+<input type="number" name="tenure">
+
+<label>Monthly Charges</label>
+<input type="number" name="monthly">
+
+<label>Total Charges</label>
+<input type="number" name="total" id="total" readonly>
+<label>Customer Feedback</label>
+<textarea name="feedback"></textarea>
+
+<button type="submit">Predict Churn</button>
+
+</form>
+
+{% if churn %}
+
+<div class="result">
+
+<h3>Prediction Result</h3>
+
+<p><b>Churn Status:</b> {{churn}}</p>
+
+<p><b>Churn Probability:</b> {{probability}} %</p>
+
+
+<p><b>Risk Level:</b>
+<span class="{{risk|lower}}">{{risk}}</span>
+</p>
+
+<p><b>Feedback Sentiment:</b> {{sentiment}}</p>
+
+<p><b>Recommended Discount:</b> {{discount}}</p>
+
+</div>
+
+{% endif %}
+
+</div>
+<script>
+function calculateTotal() {
+    let tenure = document.getElementsByName("tenure")[0].value;
+    let monthly = document.getElementsByName("monthly")[0].value;
+
+    if (tenure && monthly) {
+        document.getElementById("total").value = tenure * monthly;
+    }
+}
+
+
+document.getElementsByName("tenure")[0].addEventListener("input", calculateTotal);
+document.getElementsByName("monthly")[0].addEventListener("input", calculateTotal);
+</script>
+
+</body>
+</html>
